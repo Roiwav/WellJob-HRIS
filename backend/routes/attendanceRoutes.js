@@ -10,6 +10,7 @@ const {
 
 const {
   getAttendanceByDate,
+  getAttendanceRoster,
   saveAttendance,
   getAttendanceHistory,
   getAttendanceHistoryDetail,
@@ -84,6 +85,11 @@ router.use(
 router.post(
   "/attendance/upload-authorizations",
   createAttendanceEvidenceUploadAuthorizations
+);
+
+router.get(
+  "/attendance/roster",
+  getAttendanceRoster
 );
 
 router.get(

@@ -27,6 +27,9 @@ const ATTENDANCE_SOURCES = new Set([
 
 const MAX_NOTE_LENGTH = 2000;
 const MAX_HISTORY_LIMIT = 100;
+const MAX_ROSTER_PAGE_SIZE = 100;
+const ATTENDANCE_ROSTER_ELIGIBILITY_KEY =
+  "ACTIVE_SINGLE_DEPLOYMENT_ASSIGNMENT_V1";
 
 function clean(value) {
   if (
@@ -411,6 +414,101 @@ async function getScopedRoster(
 
   return rows;
 }
+
+exports.getAttendanceRoster =
+  async (
+    req,
+    res
+  ) => {
+    try {
+      const actor =
+        getActor(req);
+
+      const requestedPage =
+        positiveInteger(
+          req.query?.page
+        ) || 1;
+
+      const requestedPageSize =
+        positiveInteger(
+          req.query?.pageSize
+        ) || MAX_ROSTER_PAGE_SIZE;
+
+      const pageSize =
+        Math.min(
+          requestedPageSize,
+          MAX_ROSTER_PAGE_SIZE
+        );
+
+      const roster =
+        await getScopedRoster(
+          db.promise(),
+          actor.company
+        );
+
+      const total =
+        roster.length;
+
+      const totalPages =
+        total > 0
+          ? Math.ceil(
+              total /
+                pageSize
+            )
+          : 0;
+
+      const start =
+        (requestedPage - 1) *
+        pageSize;
+
+      const employees =
+        roster
+          .slice(
+            start,
+            start + pageSize
+          )
+          .map(
+            (employee) => ({
+              id:
+                employee.employee_id,
+
+              name:
+                employee.employee_name,
+
+              position:
+                employee.position ||
+                "Not Assigned",
+
+              deploymentAssignmentId:
+                employee.deployment_assignment_id,
+            })
+          );
+
+      return res.json({
+        success: true,
+        company:
+          actor.company,
+        eligibility:
+          ATTENDANCE_ROSTER_ELIGIBILITY_KEY,
+        employees,
+        pagination: {
+          page:
+            requestedPage,
+          pageSize,
+          total,
+          totalPages,
+        },
+      });
+    } catch (
+      error
+    ) {
+      return sendError(
+        res,
+        error,
+        "GET ATTENDANCE ROSTER"
+      );
+    }
+  };
 
 function summarize(rows) {
   const summary = {

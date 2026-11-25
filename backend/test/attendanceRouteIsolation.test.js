@@ -74,6 +74,19 @@ function loadAttendanceRouter() {
             });
           },
 
+          getAttendanceRoster(
+            req,
+            res
+          ) {
+            return res.json({
+              success:
+                true,
+
+              source:
+                "attendance-roster",
+            });
+          },
+
           saveAttendance(
             req,
             res
@@ -449,6 +462,58 @@ test(
         assert.equal(
           body.source,
           "attendance"
+        );
+      }
+    );
+  }
+);
+
+
+test(
+  "Attendance roster endpoint remains restricted to HR Coordinator",
+  async () => {
+    await withServer(
+      async (
+        baseUrl
+      ) => {
+        const denied =
+          await fetch(
+            `${baseUrl}/api/attendance/roster`,
+            {
+              headers: {
+                "x-test-role":
+                  "HR_MANAGER",
+              },
+            }
+          );
+
+        assert.equal(
+          denied.status,
+          403
+        );
+
+        const allowed =
+          await fetch(
+            `${baseUrl}/api/attendance/roster`,
+            {
+              headers: {
+                "x-test-role":
+                  "HR_COORDINATOR",
+              },
+            }
+          );
+
+        const body =
+          await allowed.json();
+
+        assert.equal(
+          allowed.status,
+          200
+        );
+
+        assert.equal(
+          body.source,
+          "attendance-roster"
         );
       }
     );

@@ -14,48 +14,6 @@ import {
   getAlertPriorityClasses,
 } from "../../utils/notifications/smartNotifications";
 
-function PriorityBadge({
-  priority,
-}) {
-  const styles =
-    getAlertPriorityClasses(
-      priority
-    );
-
-  return (
-    <span
-      className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${styles.badge}`}
-    >
-      {priority ||
-        "Low"}
-    </span>
-  );
-}
-
-function isComplianceNotification(item) {
-  const sourceType =
-    String(
-      item?.sourceType ||
-        ""
-    )
-      .trim()
-      .toUpperCase();
-
-  const purpose =
-    String(
-      item?.notificationPurpose ||
-        ""
-    )
-      .trim()
-      .toUpperCase();
-
-  return (
-    sourceType === "COMPLIANCE" ||
-    purpose === "COMPLIANCE_EXPIRED" ||
-    purpose === "COMPLIANCE_EXPIRING_SOON"
-  );
-}
-
 function StatusBadge({
   status,
 }) {
@@ -210,16 +168,6 @@ function AlertMobileCard({
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            {!isComplianceNotification(
-              item
-            ) && (
-              <PriorityBadge
-                priority={
-                  item.priority
-                }
-              />
-            )}
-
             <StatusBadge
               status={
                 item.status
@@ -587,7 +535,7 @@ export default function NotificationTable({
       </div>
 
       <div className="hidden max-h-[520px] overflow-auto lg:block">
-        <table className="w-full min-w-[1080px] text-left text-sm">
+        <table className="w-full min-w-[980px] text-left text-sm">
           <thead className="sticky top-0 z-10 bg-slate-100/95 text-[11px] uppercase tracking-wide text-slate-500 backdrop-blur dark:bg-slate-950/95 dark:text-slate-400">
             <tr>
               <th className="px-5 py-3.5">
@@ -595,9 +543,6 @@ export default function NotificationTable({
               </th>
               <th className="px-5 py-3.5">
                 Employee
-              </th>
-              <th className="px-5 py-3.5">
-                Priority
               </th>
               <th className="px-5 py-3.5">
                 Status
@@ -619,7 +564,7 @@ export default function NotificationTable({
             0 ? (
               <tr>
                 <td
-                  colSpan="7"
+                  colSpan="6"
                   className="px-6 py-14 text-center"
                 >
                   <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800">
@@ -683,22 +628,6 @@ export default function NotificationTable({
                     <td className="px-5 py-4 font-semibold text-slate-900 dark:text-white">
                       {item.employee ||
                         "-"}
-                    </td>
-
-                    <td className="px-5 py-4">
-                      {!isComplianceNotification(
-                        item
-                      ) ? (
-                        <PriorityBadge
-                          priority={
-                            item.priority
-                          }
-                        />
-                      ) : (
-                        <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
-                          —
-                        </span>
-                      )}
                     </td>
 
                     <td className="px-5 py-4">

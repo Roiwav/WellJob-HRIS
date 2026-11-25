@@ -322,6 +322,29 @@ export async function getAttendanceByDate(
 }
 
 
+export async function getAttendanceRosterPage({
+  page,
+  pageSize,
+  signal,
+}) {
+  const params =
+    new URLSearchParams({
+      page:
+        String(page),
+
+      pageSize:
+        String(pageSize),
+    });
+
+  return requestWelljobJson(
+    `${ATTENDANCE_API_URL}/roster?${params.toString()}`,
+    {
+      signal,
+    }
+  );
+}
+
+
 export async function saveAttendanceRecord({
   attendanceDate,
   source,

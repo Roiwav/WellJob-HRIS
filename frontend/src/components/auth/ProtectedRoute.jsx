@@ -5,27 +5,7 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "../../context/useAuth";
-import { ROLES } from "../../constants/roles";
-
-function getDefaultRouteByRole(role) {
-  switch (role) {
-    case ROLES.HR_COORDINATOR:
-      return "/employees";
-
-    case ROLES.HR_STAFF:
-      return "/employees";
-
-    case ROLES.HR_MANAGER:
-      return "/";
-
-    case ROLES.IT_SUPPORT:
-      return "/settings";
-
-    case ROLES.SUPER_ADMIN:
-    default:
-      return "/";
-  }
-}
+import { getDefaultRouteByRole } from "../../utils/authNavigation";
 
 function shouldForceChangePassword(user) {
   return (
@@ -81,11 +61,14 @@ export default function ProtectedRoute({
       user.role
     )
   ) {
+    const defaultRoute =
+      getDefaultRouteByRole(
+        user.role
+      );
+
     return (
       <Navigate
-        to={getDefaultRouteByRole(
-          user.role
-        )}
+        to={defaultRoute || "/login"}
         replace
       />
     );

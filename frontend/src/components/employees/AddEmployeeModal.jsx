@@ -294,7 +294,7 @@ export default function AddEmployeeModal({
                   Add Employee
                 </h2>
                 <p className="mt-1 max-w-xl text-xs leading-5 text-gray-500 sm:text-sm dark:text-gray-400">
-                  Add the hiring and placement details now. Documents can be completed later.
+                  SSS, PhilHealth, and Pag-IBIG numbers and documents are required. Other documents may be submitted later.
                 </p>
               </div>
               <button

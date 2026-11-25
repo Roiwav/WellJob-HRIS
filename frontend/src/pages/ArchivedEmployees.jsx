@@ -4,6 +4,7 @@ import {
   FiAlertTriangle,
   FiArrowLeft,
   FiEye,
+  FiInfo,
   FiRefreshCw,
   FiRotateCcw,
   FiTrash2,
@@ -31,6 +32,7 @@ import {
   EMPLOYEE_API_URL,
   getEmployeeApiError,
 } from "../utils/employees/employeeFormHelpers";
+import { getArchivedEmployeeRestoreEligibility } from "../utils/employees/archivedEmployeeEligibility";
 const DATA_EVENT_SOURCE = "archived-employees-page";
 const REQUEST_TIMEOUT_MS = 15000;
 const ARCHIVED_PAGE_SIZE = 50;
@@ -287,7 +289,7 @@ export default function ArchivedEmployees() {
       <PageHeader
         eyebrow="Employee Records"
         title="Archived Employees"
-        description="View, restore, or permanently delete inactive employee records."
+        description="View manually archived and employment-separated employee records while preserving their history."
         icon={<FiTrash2 size={22} />}
         actions={
           <>
@@ -364,7 +366,7 @@ export default function ArchivedEmployees() {
                 Archived Records
               </h2>
               <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                Records removed from the active employee management list.
+                Inactive records include manual archives and completed employment separations.
               </p>
             </div>
             <span className="inline-flex w-fit items-center rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold tabular-nums text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -384,7 +386,7 @@ export default function ArchivedEmployees() {
                 description={
                   search.trim()
                     ? "No archived employee records matched your search."
-                    : "Employees archived by HR will appear here."
+                    : "Manually archived and employment-separated employee records will appear here."
                 }
                 secondaryActionLabel={search.trim() ? "Clear search" : ""}
                 onSecondaryAction={search.trim() ? () => setSearch("") : undefined}
@@ -410,6 +412,8 @@ export default function ArchivedEmployees() {
                     const employeeCompany = getEmployeeCompany(employee);
                     const complianceStatus =
                       getArchivedComplianceStatus(employee);
+                    const restoreEligibility =
+                      getArchivedEmployeeRestoreEligibility(employee);
                     return (
                       <tr
                         key={getEmployeeKey(employee, index)}
@@ -473,19 +477,30 @@ export default function ArchivedEmployees() {
                                 <FiEye aria-hidden="true" />
                               )}
                             </IconButton>
-                            <IconButton
-                              label={`Restore ${employeeName}`}
-                              title="Restore Employee"
-                              variant="secondary"
-                              size="sm"
-                              disabled={isProcessing}
-                              onClick={() => {
-                                setErrorMessage("");
-                                setRestoreTarget(employee);
-                              }}
-                            >
-                              <FiRotateCcw aria-hidden="true" />
-                            </IconButton>
+                            {restoreEligibility.eligible ? (
+                              <IconButton
+                                label={`Restore ${employeeName}`}
+                                title="Restore Employee"
+                                variant="secondary"
+                                size="sm"
+                                disabled={isProcessing}
+                                onClick={() => {
+                                  setErrorMessage("");
+                                  setRestoreTarget(employee);
+                                }}
+                              >
+                                <FiRotateCcw aria-hidden="true" />
+                              </IconButton>
+                            ) : (
+                              <span
+                                className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400"
+                                title={restoreEligibility.reason}
+                                aria-label={`${employeeName} is not eligible for restoration. ${restoreEligibility.reason}`}
+                              >
+                                <FiInfo aria-hidden="true" />
+                                Not restorable
+                              </span>
+                            )}
                             <IconButton
                               label={`Permanently delete ${employeeName}`}
                               title="Permanently Delete Employee"

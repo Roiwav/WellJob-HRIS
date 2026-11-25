@@ -101,29 +101,6 @@ function isReadNotification(
 
 
 
-function isComplianceNotification(alert) {
-  const sourceType =
-    String(
-      alert?.sourceType ||
-        ""
-    )
-      .trim()
-      .toUpperCase();
-
-  const purpose =
-    String(
-      alert?.notificationPurpose ||
-        ""
-    )
-      .trim()
-      .toUpperCase();
-
-  return (
-    sourceType === "COMPLIANCE" ||
-    purpose === "COMPLIANCE_EXPIRED" ||
-    purpose === "COMPLIANCE_EXPIRING_SOON"
-  );
-}
 function getAlertStatusClasses(status) {
   const normalized = String(status || "")
     .trim()
@@ -624,6 +601,9 @@ export default function Navbar({
     setOpenNotifications(false);
     navigate("/login", {
       replace: true,
+      state: {
+        normalLogin: true,
+      },
     });
   };
   return (<>
@@ -837,11 +817,6 @@ export default function Navbar({
                             alert.status
                           );
 
-                        const complianceNotification =
-                          isComplianceNotification(
-                            alert
-                          );
-
                         return (
                           <button
                             type="button"
@@ -920,15 +895,6 @@ export default function Navbar({
 
                               <div className="mt-2 flex items-end justify-between gap-3">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  {!complianceNotification && (
-                                    <span
-                                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${styles.badge}`}
-                                    >
-                                      {alert.priority ||
-                                        "Low"}
-                                    </span>
-                                  )}
-
                                   <span
                                     className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusClasses}`}
                                   >
@@ -977,11 +943,6 @@ export default function Navbar({
                             alert.status
                           );
 
-                        const complianceNotification =
-                          isComplianceNotification(
-                            alert
-                          );
-
                         return (
                           <button
                             type="button"
@@ -1060,15 +1021,6 @@ export default function Navbar({
 
                               <div className="mt-2 flex items-end justify-between gap-3">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  {!complianceNotification && (
-                                    <span
-                                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${styles.badge}`}
-                                    >
-                                      {alert.priority ||
-                                        "Low"}
-                                    </span>
-                                  )}
-
                                   <span
                                     className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusClasses}`}
                                   >

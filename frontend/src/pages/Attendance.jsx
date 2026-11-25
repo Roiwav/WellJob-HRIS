@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import axios from "axios";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
@@ -32,7 +31,6 @@ import {
   addReportFooters,
   getReportUserRole,
 } from "../utils/pdf/reportPdf";
-import { EMPLOYEE_API_URL } from "../utils/employees/employeeFormHelpers";
 import {
   getAttendanceByDate,
   getAttendanceEvidence,
@@ -40,8 +38,13 @@ import {
   getAttendanceHistory,
   getAttendanceHistoryDetail,
   getAttendancePerformance,
+  getAttendanceRosterPage,
   saveAttendanceRecord,
 } from "../utils/attendance/attendanceApi";
+import {
+  ATTENDANCE_ROSTER_PAGE_SIZE,
+  loadCompleteAttendanceRoster,
+} from "../utils/attendance/attendanceRoster";
 const ATTENDANCE_STATUSES = [
   { value: "Present", label: "Present" },
   { value: "Late", label: "Late" },
@@ -1214,6 +1217,7 @@ export default function Attendance() {
   const [clientRecordError, setClientRecordError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [rosterComplete, setRosterComplete] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   const [showStartOverConfirm, setShowStartOverConfirm] = useState(false);
 
@@ -1395,21 +1399,26 @@ export default function Attendance() {
       try {
         setIsLoading(true);
         setLoadError("");
-        const { data } = await axios.get(EMPLOYEE_API_URL, {
-          signal: controller.signal,
-          params: {
-            view: "summary",
-            page: 1,
-            pageSize: 500,
-            scope: "active",
-            sort: "latest",
-          },
+        setRosterComplete(false);
+        setEmployees([]);
+
+        const records = await loadCompleteAttendanceRoster({
+          expectedCompany:
+            assignedCompany,
+          pageSize:
+            ATTENDANCE_ROSTER_PAGE_SIZE,
+          signal:
+            controller.signal,
+          fetchPage:
+            getAttendanceRosterPage,
         });
+
         if (controller.signal.aborted) {
           return;
         }
-        const records = Array.isArray(data?.employees) ? data.employees : [];
+
         setEmployees(records);
+        setRosterComplete(true);
         setAttendanceDraft((current) => {
           const next = { ...current };
           records.forEach((employee) => {
@@ -1429,6 +1438,8 @@ export default function Attendance() {
           return;
         }
         console.error("Load attendance employees error:", error);
+        setEmployees([]);
+        setRosterComplete(false);
         setLoadError(
           "Unable to load employees for your assigned client company. Please try again."
         );
@@ -1442,7 +1453,7 @@ export default function Attendance() {
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [assignedCompany]);
 
   useEffect(() => {
     if (
@@ -2021,7 +2032,8 @@ export default function Attendance() {
   const handleStatusChange = (employeeId, status) => {
     if (
       savedAttendance ||
-      isSaving
+      isSaving ||
+      !rosterComplete
     ) {
       return;
     }
@@ -2037,7 +2049,8 @@ export default function Attendance() {
   const handleOpenNote = (employeeId) => {
     if (
       savedAttendance ||
-      isSaving
+      isSaving ||
+      !rosterComplete
     ) {
       return;
     }
@@ -2086,7 +2099,8 @@ export default function Attendance() {
   const handleClearNote = (employeeId) => {
     if (
       savedAttendance ||
-      isSaving
+      isSaving ||
+      !rosterComplete
     ) {
       return;
     }
@@ -2103,7 +2117,8 @@ export default function Attendance() {
   const handleMarkPresent = () => {
     if (
       savedAttendance ||
-      isSaving
+      isSaving ||
+      !rosterComplete
     ) {
       return;
     }
@@ -2187,7 +2202,8 @@ export default function Attendance() {
   const handleStartOver = () => {
     if (
       isSaving ||
-      savedAttendance
+      savedAttendance ||
+      !rosterComplete
     ) {
       return;
     }
@@ -2270,6 +2286,13 @@ export default function Attendance() {
 
       setSaveError("");
       setSaveSuccess("");
+
+      if (!rosterComplete) {
+        setSaveError(
+          "The complete attendance roster is not available. Refresh and try again before saving."
+        );
+        return;
+      }
 
       if (!attendanceDate) {
         setSaveError(
@@ -2936,6 +2959,7 @@ export default function Attendance() {
                     isLoading ||
                     isAttendanceLoading ||
                     isSaving ||
+                    !rosterComplete ||
                     Boolean(savedAttendance) ||
                     visibleEmployees.length === 0
                   }
@@ -3075,7 +3099,8 @@ export default function Attendance() {
                                   value={status}
                                                                     disabled={
                                                                       Boolean(savedAttendance) ||
-                                                                      isSaving
+                                                                      isSaving ||
+                                                                      !rosterComplete
                                                                     }
                                                                     onChange={(event) =>
                                     handleStatusChange(
@@ -3211,6 +3236,7 @@ export default function Attendance() {
                           isLoading ||
                           isAttendanceLoading ||
                           isSaving ||
+                          !rosterComplete ||
                           Boolean(savedAttendance) ||
                           employees.length === 0 ||
                           clientProofMissing

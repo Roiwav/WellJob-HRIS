@@ -127,7 +127,7 @@ function getProtectedEvidenceErrorMessage(
 }
 
 export function formatFileSize(
-  bytes = 0
+  bytes
 ) {
   const numericBytes =
     Number(bytes);
@@ -138,7 +138,7 @@ export function formatFileSize(
     ) ||
     numericBytes <= 0
   ) {
-    return "0 B";
+    return "Size unavailable";
   }
 
   const units = [
@@ -461,6 +461,25 @@ export function normalizeEvidenceFiles(
         sourceIncidentId ??
         null;
 
+      const rawSize =
+        file.size ??
+        file.fileSize ??
+        file.file_size ??
+        file.byteSize ??
+        file.byte_size ??
+        null;
+
+      const numericSize =
+        Number(rawSize);
+
+      const size =
+        Number.isSafeInteger(
+          numericSize
+        ) &&
+        numericSize > 0
+          ? numericSize
+          : null;
+
       return {
         ...file,
 
@@ -494,13 +513,7 @@ export function normalizeEvidenceFiles(
           file.content_type ||
           "Uploaded file",
 
-        size:
-          Number(
-            file.size ||
-            file.fileSize ||
-            file.file_size ||
-            0
-          ),
+        size,
 
         uploadedAt:
           file.uploadedAt ||

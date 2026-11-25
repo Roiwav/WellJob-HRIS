@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   HelpCircle,
+  Info,
   LoaderCircle,
   LockKeyhole,
   Moon,
@@ -19,6 +20,11 @@ import { useAuth } from "../context/useAuth";
 import Dialog from "../components/ui/Dialog";
 import useTheme from "../hooks/useTheme";
 import { API_BASE } from "../config/api";
+import {
+  getFreshLoginDestination,
+  getSpecializedLoginReturnPath,
+  isSupportedRole,
+} from "../utils/authNavigation";
 
 const GENERIC_RECOVERY_MESSAGE =
   "If the submitted details are eligible for recovery, a password-reset link may be sent to the account's verified recovery email.";
@@ -33,72 +39,6 @@ function normalizeIdentityInput(value) {
   return value.trim().replace(/\s+/g, " ");
 }
 
-function getSafeReturnPath(locationState) {
-  const from =
-    locationState?.from;
-
-  if (!from) {
-    return "";
-  }
-
-  if (
-    typeof from === "string"
-  ) {
-    const value =
-      from.trim();
-
-    if (
-      !value.startsWith("/") ||
-      value.startsWith("//") ||
-      value === "/login" ||
-      value.startsWith("/login?")
-    ) {
-      return "";
-    }
-
-    return value;
-  }
-
-  if (
-    typeof from !== "object"
-  ) {
-    return "";
-  }
-
-  const pathname =
-    String(
-      from.pathname || ""
-    ).trim();
-
-  if (
-    !pathname.startsWith("/") ||
-    pathname.startsWith("//") ||
-    pathname === "/login"
-  ) {
-    return "";
-  }
-
-  const search =
-    typeof from.search === "string" &&
-    (
-      from.search === "" ||
-      from.search.startsWith("?")
-    )
-      ? from.search
-      : "";
-
-  const hash =
-    typeof from.hash === "string" &&
-    (
-      from.hash === "" ||
-      from.hash.startsWith("#")
-    )
-      ? from.hash
-      : "";
-
-  return `${pathname}${search}${hash}`;
-}
-
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -106,7 +46,7 @@ export default function Login() {
   const { darkMode, toggleTheme } = useTheme();
 
   const returnPath =
-    getSafeReturnPath(
+    getSpecializedLoginReturnPath(
       location.state
     );
 
@@ -209,6 +149,20 @@ export default function Login() {
           data.user?.must_change_password === "1",
       };
 
+      if (!isSupportedRole(normalizedUser.role)) {
+        console.error(
+          "Login response contained unsupported role metadata."
+        );
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        setError(
+          "Login succeeded, but the account role could not be validated. Please contact an administrator."
+        );
+        return;
+      }
+
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(normalizedUser));
 
@@ -228,20 +182,11 @@ export default function Login() {
         return;
       }
 
-      const redirectByRole = {
-        SUPER_ADMIN: "/",
-        HR_MANAGER: "/",
-        HR_STAFF: "/employees",
-        HR_COORDINATOR: "/employees",
-        IT_SUPPORT: "/settings",
-      };
-
       navigate(
-        returnPath ||
-          redirectByRole[
-            normalizedUser.role
-          ] ||
-          "/",
+        getFreshLoginDestination(
+          normalizedUser.role,
+          location.state
+        ),
         {
           replace: true,
         }
@@ -807,7 +752,7 @@ export default function Login() {
           open={forgotPasswordOpen}
           onClose={closeForgotPassword}
           title="Forgot Password"
-          description="Enter your registered account details to request password recovery."
+          description="Enter your account details to request a password reset."
           tone="default"
           size="md"
           closeOnOverlay={!isRequestingRecovery}
@@ -843,10 +788,6 @@ export default function Login() {
               onSubmit={handleRequestRecovery}
               className="space-y-4"
             >
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                Enter the email, username, and full name registered to your
-                WELLJOB account. Your recovery email must already be verified.
-              </p>
 
               <div className="space-y-2">
                 <label
@@ -955,11 +896,18 @@ export default function Login() {
                   : "Request Password Reset"}
               </button>
 
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-                If your recovery email is not yet registered and verified,
-                contact Technical IT Support or an authorized system
-                administrator for account recovery assistance.
-              </div>
+                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11px] leading-4 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                    <Info
+                      size={13}
+                      strokeWidth={1.8}
+                      className="mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <p>
+                      No verified recovery email? Contact IT Support or your system administrator.
+                    </p>
+                  </div>
+
             </form>
           )}
         </Dialog>

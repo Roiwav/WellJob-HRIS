@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FiAlertTriangle,
   FiBell,
@@ -469,6 +469,53 @@ export default function SmartSuggestionsWidget() {
     isOpen,
     setIsOpen,
   ] = useState(false);
+  const drawerRef =
+    useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented
+      ) {
+        return;
+      }
+
+      const modalDialogs = [
+        ...document.querySelectorAll(
+          '[role="dialog"][aria-modal="true"]'
+        ),
+      ];
+      const topDialog =
+        modalDialogs.at(-1);
+
+      if (
+        topDialog &&
+        topDialog !== drawerRef.current
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      setIsOpen(false);
+    };
+
+    document.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
+
+    return () => {
+      document.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [isOpen]);
 
   const {
     canView,
@@ -631,12 +678,32 @@ export default function SmartSuggestionsWidget() {
       </div>
 
       {isOpen && (
-        <div className="fixed inset-x-3 bottom-20 z-[1150] sm:inset-x-auto sm:right-6 sm:w-[420px] sm:max-w-[calc(100vw-2rem)]">
-          <section className="max-h-[calc(100vh-6rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950">
+        <div
+          className="fixed inset-0 z-[1150] bg-slate-950/20"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (
+              event.target ===
+              event.currentTarget
+            ) {
+              setIsOpen(false);
+            }
+          }}
+        >
+          <section
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hr-recommendations-title"
+            className="absolute inset-x-3 bottom-20 max-h-[calc(100vh-6rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950 sm:inset-x-auto sm:right-6 sm:w-[420px] sm:max-w-[calc(100vw-2rem)]"
+          >
             <header className="border-b border-slate-200 p-4 dark:border-slate-800">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="flex items-center gap-2 text-lg font-black text-slate-900 dark:text-white">
+                  <h2
+                    id="hr-recommendations-title"
+                    className="flex items-center gap-2 text-lg font-black text-slate-900 dark:text-white"
+                  >
                     <BsLightbulbFill
                       className="text-indigo-600"
                       aria-hidden="true"

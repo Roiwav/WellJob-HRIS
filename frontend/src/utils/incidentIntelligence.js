@@ -840,7 +840,7 @@ export function getSmartAlerts(
         "info",
 
       title:
-        "Pending Super Admin review",
+        "Pending authorized review",
 
       message:
         "Resolution proof has been submitted and is waiting for final review.",

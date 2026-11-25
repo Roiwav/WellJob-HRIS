@@ -827,156 +827,6 @@ function formatRoleLabel(
     .join(" ");
 }
 
-function getMovementSummaryItems(
-  summary = {}
-) {
-  return [
-    {
-      key:
-        "scheduled",
-      label:
-        "Scheduled",
-      value:
-        Number(
-          summary.scheduled ||
-          0
-        ),
-      tone:
-        "indigo",
-    },
-    {
-      key:
-        "successfullyDeployed",
-      label:
-        "Successfully Deployed",
-      value:
-        Number(
-          summary.successfullyDeployed ||
-          0
-        ),
-      tone:
-        "emerald",
-    },
-    {
-      key:
-        "noShow",
-      label:
-        "No Show",
-      value:
-        Number(
-          summary.noShow ||
-          0
-        ),
-      tone:
-        "amber",
-    },
-    {
-      key:
-        "withdrawn",
-      label:
-        "Withdrawn",
-      value:
-        Number(
-          summary.withdrawn ||
-          0
-        ),
-      tone:
-        "slate",
-    },
-    {
-      key:
-        "transferredReassigned",
-      label:
-        "Transferred / Reassigned",
-      value:
-        Number(
-          summary.transferredReassigned ||
-          0
-        ),
-      tone:
-        "violet",
-    },
-    {
-      key:
-        "deploymentEnded",
-      label:
-        "Deployment Ended / Pulled Out",
-      value:
-        Number(
-          summary.deploymentEnded ||
-          0
-        ),
-      tone:
-        "blue",
-    },
-    {
-      key:
-        "otherCompletion",
-      label:
-        "Other Completion",
-      value:
-        Number(
-          summary.otherCompletion ||
-          0
-        ),
-      tone:
-        "cyan",
-    },
-    {
-      key:
-        "resigned",
-      label:
-        "Resigned",
-      value:
-        Number(
-          summary.resigned ||
-          0
-        ),
-      tone:
-        "sky",
-    },
-    {
-      key:
-        "terminated",
-      label:
-        "Terminated",
-      value:
-        Number(
-          summary.terminated ||
-          0
-        ),
-      tone:
-        "rose",
-    },
-    {
-      key:
-        "awol",
-      label:
-        "AWOL",
-      value:
-        Number(
-          summary.awol ||
-          0
-        ),
-      tone:
-        "orange",
-    },
-    {
-      key:
-        "otherSeparation",
-      label:
-        "Other Separation",
-      value:
-        Number(
-          summary.otherSeparation ||
-          0
-        ),
-      tone:
-        "violet",
-    },
-  ];
-}
-
 function getMovementBadgeClass(
   movement
 ) {
@@ -4633,11 +4483,6 @@ function DeploymentMovementActivity({
     report?.summary ||
     {};
 
-  const summaryItems =
-    getMovementSummaryItems(
-      summary
-    );
-
   const companies =
     Array.isArray(
       report?.companies
@@ -4972,53 +4817,6 @@ function DeploymentMovementActivity({
         />
       ) : (
         <>
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  History Summary
-                </h3>
-
-                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                  Overall deployment activity counts for {periodLabel}.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7">
-              <MovementSummaryCard
-                label="Total Activity"
-                value={
-                  Number(
-                    summary.totalEvents ||
-                    events.length ||
-                    0
-                  )
-                }
-                tone="slate"
-              />
-
-              {summaryItems.map(
-                (item) => (
-                  <MovementSummaryCard
-                    key={
-                      item.key
-                    }
-                    label={
-                      item.label
-                    }
-                    value={
-                      item.value
-                    }
-                    tone={
-                      item.tone
-                    }
-                  />
-                )
-              )}
-            </div>
-          </section>
-
           {!isHRCoordinator && (
             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
@@ -5933,55 +5731,6 @@ function HistoryCompanyPreviewCard({
         )}
       </div>
     </article>
-  );
-}
-
-function MovementSummaryCard({
-  label,
-  value,
-  tone = "slate",
-}) {
-  const toneStyles = {
-    slate:
-      "bg-slate-400 dark:bg-slate-500",
-    indigo:
-      "bg-indigo-500 dark:bg-indigo-400",
-    emerald:
-      "bg-emerald-500 dark:bg-emerald-400",
-    amber:
-      "bg-amber-500 dark:bg-amber-400",
-    sky:
-      "bg-sky-500 dark:bg-sky-400",
-    rose:
-      "bg-rose-500 dark:bg-rose-400",
-    orange:
-      "bg-orange-500 dark:bg-orange-400",
-    violet:
-      "bg-violet-500 dark:bg-violet-400",
-    blue:
-      "bg-blue-500 dark:bg-blue-400",
-    cyan:
-      "bg-cyan-500 dark:bg-cyan-400",
-  };
-
-  return (
-    <div className="relative min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 dark:border-slate-800 dark:bg-slate-950/35">
-      <span
-        aria-hidden="true"
-        className={`absolute inset-y-3 left-0 w-1 rounded-r-full ${
-          toneStyles[tone] ||
-          toneStyles.slate
-        }`}
-      />
-
-      <p className="min-h-8 pl-1.5 text-[11px] font-semibold leading-4 text-slate-500 dark:text-slate-400">
-        {label}
-      </p>
-
-      <p className="mt-1 pl-1.5 text-xl font-extrabold tabular-nums text-slate-900 dark:text-slate-100">
-        {value}
-      </p>
-    </div>
   );
 }
 
