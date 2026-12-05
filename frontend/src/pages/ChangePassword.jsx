@@ -365,7 +365,7 @@ export default function ChangePassword() {
       showModal({
         type: "success",
         title:
-          "Password Changed Successfully",
+          "Password Changed",
         message:
           data.message ||
           "Your password has been updated. For security, please sign in again using your new password.",

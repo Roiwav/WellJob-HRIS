@@ -1448,10 +1448,10 @@ function PredictiveInsightsPanel({
               id="forecasting-panel-title"
               className="text-base font-extrabold text-slate-900 dark:text-white"
             >
-              Workforce Forecast &amp; Recommended Actions
+              Workforce Forecast and HR Recommendations
             </h2>
             <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
-              Forecast based on current workforce and incident records.
+              Review recorded incident trends and rule-based projections to support workforce planning and HR decisions.
             </p>
           </div>
         </div>
@@ -1530,10 +1530,10 @@ function PredictiveInsightsPanel({
           </div>
           <div>
             <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
-              No Forecast Alert
+              No Current Forecast Alerts
             </p>
             <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
-              Current records have not reached the level that would trigger a forecast alert for this category and period.
+              No alerts to display for the selected category and period.
             </p>
           </div>
         </div>

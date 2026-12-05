@@ -73,11 +73,11 @@ function EmptyChartState() {
     <div className="flex h-[210px] w-full items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-5 text-center dark:border-slate-700 dark:bg-slate-950/40">
       <div>
         <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-          No Active Case Data Available
+          No Active Cases to Display
         </p>
 
         <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-          No open, investigating, or for review cases are available for the selected period.
+          There are no active cases in the selected period.
         </p>
       </div>
     </div>

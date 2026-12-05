@@ -314,8 +314,8 @@ function getEmptyStateContent({ totalIncidentCount, search, caseTab, severityFil
   }
   return {
     icon: "records",
-    title: "No incident records found",
-    description: "There are no incident records available.",
+    title: "No Incident Reports to Display",
+    description: "Incident reports will appear here when available.",
   };
 }
 
@@ -408,7 +408,7 @@ function SearchableViolationFilter({ value, onChange, options = [], labels = {},
            </span>
           </button>);
       })) : (<p className="px-3 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
-        No matching violation found.
+        No violation names match your search.
        </p>)}
      </div>
     </div>)}

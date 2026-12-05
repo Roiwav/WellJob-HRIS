@@ -472,7 +472,7 @@ export default function EmployeeMobileHandoffPanel({
               </div>
 
               <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                Generating another QR automatically invalidates the previous unused QR for this employee.
+                Creating a new QR code replaces the previous unused code for this employee.
               </p>
 
               <button

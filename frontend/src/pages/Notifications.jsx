@@ -913,9 +913,7 @@ export default function Notifications() {
       {!canReviewPasswordResets &&
             !canViewNotifications && (<div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center text-sm text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
 
-            No notifications are currently available
-
-            on this page for your account.
+            There are no notifications available to this account.
 
           </div>)}
 

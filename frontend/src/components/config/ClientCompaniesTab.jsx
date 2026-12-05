@@ -575,7 +575,7 @@ export default function ClientCompaniesTab({
           isMountedRef.current
         ) {
           setConfigurationError(
-            "The company was added successfully, but the refreshed company list could not be loaded. Refresh the page to verify the latest configuration."
+            "The company was added, but the list couldn’t be refreshed. Reload this page to verify the change."
           );
         }
       } catch (error) {
@@ -694,7 +694,7 @@ export default function ClientCompaniesTab({
             isMountedRef.current
           ) {
             setConfigurationError(
-              "The company status was updated successfully, but the refreshed company list could not be loaded. Refresh the page to verify the latest configuration."
+              "The company status was updated, but the list couldn’t be refreshed. Reload this page to verify the change."
             );
           }
         } catch (error) {

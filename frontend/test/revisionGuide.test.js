@@ -130,8 +130,8 @@ test("incident smart alerts use count-aware day wording without changing SLA cal
     severity: "Critical",
     reportedAt: new Date(now - (30 * 86400000)).toISOString(),
   });
-  assert.match(threeDays.map((alert) => alert.message).join(" "), /3 days old/);
-  assert.match(manyDays.map((alert) => alert.message).join(" "), /30 days old/);
+  assert.match(threeDays.map((alert) => alert.message).join(" "), /open for 3 days, beyond the 2-day review target/);
+  assert.match(manyDays.map((alert) => alert.message).join(" "), /open for 30 days, beyond the 2-day review target/);
   assert.equal(manyDays.some((alert) => /30 day\(s\)/.test(alert.message)), false);
 });
 

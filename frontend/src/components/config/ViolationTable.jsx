@@ -84,7 +84,7 @@ function formatPenalty(penalty, index) {
     return `${label}: ${action}`;
   }
 
-  return "Invalid penalty";
+  return "Penalty value could not be displayed.";
 }
 
 function normalizeSeverity(value) {

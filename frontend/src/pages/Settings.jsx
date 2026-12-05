@@ -819,7 +819,7 @@ export default function Settings() {
       {pageError && (
         <ErrorState
           compact
-          title="Account maintenance error"
+          title="Unable to Load User Accounts"
           message={pageError}
           retryLabel="Reload accounts"
           onRetry={handleRefresh}
@@ -1102,7 +1102,7 @@ export default function Settings() {
               title={
                 search.trim()
                   ? "No accounts matched"
-                  : "No accounts found"
+                  : "No Accounts to Display"
               }
               description={
                 search.trim()

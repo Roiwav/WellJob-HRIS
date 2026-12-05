@@ -175,7 +175,7 @@ export default function SystemConfiguration() {
 
               <div>
                 <h2 className="text-sm font-extrabold text-gray-900 dark:text-white">
-                  Configuration Workspace
+                  System Settings
                 </h2>
 
                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">

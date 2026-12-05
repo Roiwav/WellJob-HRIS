@@ -507,7 +507,7 @@ export default function NotificationTable({
             </div>
 
             <p className="font-semibold text-slate-900 dark:text-white">
-              No Notifications Available
+              No Notifications to Display
             </p>
 
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -576,7 +576,7 @@ export default function NotificationTable({
                   </div>
 
                   <p className="font-semibold text-slate-900 dark:text-white">
-                    No Notifications Available
+                    No Notifications to Display
                   </p>
 
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

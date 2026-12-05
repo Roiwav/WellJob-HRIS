@@ -3357,7 +3357,7 @@ export default function Deployments() {
           compact
           title={
             isMovementView
-              ? "Unable to Load Deployment Activity History"
+              ? "Unable to Load Deployment History"
               : "Unable to Load Deployments"
           }
           message={
@@ -5726,7 +5726,7 @@ function HistoryCompanyPreviewCard({
           </dl>
         ) : (
           <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            No categorized status activity is available.
+            No deployment status changes to display.
           </p>
         )}
       </div>

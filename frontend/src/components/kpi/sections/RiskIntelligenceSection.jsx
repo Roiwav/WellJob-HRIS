@@ -74,11 +74,11 @@ export default function RiskIntelligenceSection({
                   id="risk-intelligence-title"
                   className="text-base font-black text-slate-900 dark:text-white"
                 >
-                  Employee Intelligence
+                  Employee KPI and Risk Overview
                 </h2>
 
                 <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                  Review employee KPI standing, risk, and recommended HR actions.
+                  Review employee KPI standings, risk levels, and suggested HR follow-up.
                 </p>
               </div>
             </div>

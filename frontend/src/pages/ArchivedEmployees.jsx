@@ -350,7 +350,7 @@ export default function ArchivedEmployees() {
       {errorMessage && (
         <ErrorState
           compact
-          title="Archived employee data error"
+          title="Unable to Load Archived Employees"
           message={errorMessage}
           retryLabel="Reload archived employees"
           onRetry={handleRefresh}
@@ -380,7 +380,7 @@ export default function ArchivedEmployees() {
                 icon={search.trim() ? "search" : "records"}
                 title={
                   search.trim()
-                    ? "No archived employees found"
+                    ? "No archived employee records to display."
                     : "No archived employees"
                 }
                 description={

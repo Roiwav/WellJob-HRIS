@@ -103,7 +103,7 @@ const TABS = [
   },
   {
     id: "intelligence",
-    label: "Employee Intelligence",
+    label: "Employee KPI and Risk Overview",
     note: "Risk & HR actions",
   },
   {

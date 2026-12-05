@@ -806,7 +806,7 @@ export function getSmartAlerts(
         "Critical incident",
 
       message:
-        "This case requires immediate review and prioritization.",
+        "Refer this case promptly for authorized HR review.",
     });
   }
 
@@ -824,7 +824,7 @@ export function getSmartAlerts(
         "Overdue case",
 
       message:
-        `This case is ${formatCount(aging.ageDays, "day")} old and exceeded the ${aging.slaDays}-day target.`,
+        `This case has been open for ${formatCount(aging.ageDays, "day")}, beyond the ${aging.slaDays}-day review target.`,
     });
   }
 
@@ -840,7 +840,7 @@ export function getSmartAlerts(
         "info",
 
       title:
-        "Pending authorized review",
+        "Awaiting authorized review",
 
       message:
         "Resolution proof has been submitted and is waiting for final review.",
@@ -865,7 +865,7 @@ export function getSmartAlerts(
         "Repeated offense",
 
       message:
-        `This is the employee's ${incident.offenseCount} offense for the same violation.`,
+        `The record shows ${incident.offenseCount} instances of this violation.`,
     });
   }
 

@@ -3774,7 +3774,7 @@ export default function Attendance() {
       <Dialog
         open={showStartOverConfirm}
         onClose={handleCancelStartOver}
-        title="Start Over Attendance?"
+        title="Start Over with Attendance?"
         description="This will clear the attendance statuses, notes, and attached client record for the current unsaved sheet."
         tone="warning"
         size="sm"

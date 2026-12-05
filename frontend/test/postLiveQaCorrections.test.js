@@ -103,7 +103,7 @@ test("QA-03 pending-review alert matches the existing multi-role authorization",
 
   assert.equal(
     alerts.find((alert) => alert.id === "for-review")?.title,
-    "Pending authorized review"
+    "Awaiting authorized review"
   );
 
   const controllerSource = await readFile(

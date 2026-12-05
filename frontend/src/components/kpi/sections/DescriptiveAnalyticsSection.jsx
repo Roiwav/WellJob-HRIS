@@ -647,7 +647,7 @@ export default function DescriptiveAnalyticsSection({
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Filtered Workforce Snapshot
+              Workforce Summary
             </h3>
             <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
               A quick summary of the employees and incident records included by the current Analytics filters.

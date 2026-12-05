@@ -220,8 +220,8 @@ export default function IncidentPhoneCapture() {
 
     if (!token) {
       showError(
-        "Invalid phone capture",
-        "This QR code is invalid. Return to the desktop form and create a new phone capture."
+        "Photo Upload Link Unavailable",
+        "This photo upload link is unavailable. Return to the incident form and generate a new QR code."
       );
 
       return undefined;

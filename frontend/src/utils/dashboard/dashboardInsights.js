@@ -1217,8 +1217,8 @@ function generateCategoryForecast(
     "c1",
     "I. ABSENCES AND TARDINESS",
     counts.c1,
-    "Manpower Shortage Forecast",
-    "Alert standby personnel immediately.",
+    "Attendance and Staffing Review",
+    "Review staffing availability and standby coverage requirements.",
     "Review deployment schedules and shift viability.",
     "Consider revisiting leave credits or attendance incentive programs."
   );
@@ -1226,26 +1226,26 @@ function generateCategoryForecast(
     "c2",
     "II. DISORDERLY CONDUCT",
     counts.c2,
-    "Workplace Harmony Risk",
-    "Intervention required to prevent site tension.",
-    "Initiate site-wide Code of Conduct re-orientation.",
+    "Workplace Conduct Review",
+    "Review the reported concerns and determine appropriate follow-up under company policy.",
+    "Consider a site-wide refresher on the Code of Conduct.",
     "Persistent conduct issues may affect company culture. Review site engagement programs."
   );
   addPrediction(
     "c3",
     "III. INSUBORDINATION",
     counts.c3,
-    "Command Breakdown Alert",
-    "Stern warnings required to maintain authority.",
-    "Review supervisor effectiveness and site command chain.",
-    "Sustained insubordination suggests gaps in site leadership. Conduct supervisor training."
+    "Supervisor Follow-up",
+    "Refer the reported incidents for authorized review before deciding on appropriate action.",
+    "Consider reviewing supervisor guidance and site reporting arrangements.",
+    "Consider whether additional supervisor guidance or training would help address recurring concerns."
   );
   addPrediction(
     "c4",
     "IV. NEGLECT OF DUTY",
     counts.c4,
-    "Service Quality Degradation",
-    "Immediate supervisor coaching required.",
+    "Service Quality Review",
+    "Consider supervisor coaching or appropriate employee guidance based on the reported concerns.",
     "Re-assess workload or site placement for habitual cases.",
     "Review hiring standards and long-term engagement programs."
   );
@@ -1253,39 +1253,39 @@ function generateCategoryForecast(
     "c5",
     "V. BETRAYAL OF TRUST",
     counts.c5,
-    "Security & Integrity Breach",
-    "Secure premises and initiate immediate investigation.",
-    "Immediate replacement and legal clearance processing needed.",
-    "Enforce stricter background checks and regular site audits.",
+    "Security and Integrity Review",
+    "Refer the reported concerns promptly for authorized review and assessment of any immediate site safety or security needs.",
+    "Refer the reported cases for authorized HR review before considering staffing changes.",
+    "Consider reviewing current screening practices and site audit procedures under company policy.",
     true
   );
   addPrediction(
     "c6",
     "VI. HEALTH & SAFETY",
     counts.c6,
-    "Liability & Hazard Alert",
-    "Correct immediately to prevent accidents or client penalties.",
-    "Schedule mandatory safety refresher training for the team.",
-    "Implement strict zero-tolerance safety campaigns."
+    "Workplace Safety Review",
+    "Refer reported hazards promptly to the appropriate safety personnel for review and follow-up.",
+    "Consider whether a safety refresher would address the reported concerns.",
+    "Review reported safety concerns and consider appropriate workplace safety measures."
   );
   addPrediction(
     "c7",
     "VII. SEXUAL HARASSMENT",
     counts.c7,
     "Legal & Compliance Risk",
-    "Enforce preventive suspension immediately.",
-    "Review site security and legal compliance protocols.",
-    "Implement company-wide SAFE spaces and awareness program.",
+    "Refer the case to authorized HR personnel for immediate review and assessment of appropriate action.",
+    "Consider reviewing workplace reporting and response procedures.",
+    "Review employee awareness and reporting guidance.",
     true
   );
   addPrediction(
     "c8",
     "VIII. HABITUAL VIOLATIONS",
     counts.c8,
-    "Policy Failure Forecast",
-    "Prepare disciplinary committee review.",
-    "Systematic review of employee disciplinary history required.",
-    "Consistent repeat offenses indicate a need to review current disciplinary actions."
+    "Recurring Incident Review",
+    "Consider whether the documented cases warrant authorized committee review under company policy.",
+    "Review documented incident history to determine appropriate HR follow-up.",
+    "Consider reviewing current follow-up practices in light of the documented recurring incidents."
   );
   return predictions.sort(
     (a, b) =>

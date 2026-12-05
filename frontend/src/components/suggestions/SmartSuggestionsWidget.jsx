@@ -713,7 +713,7 @@ export default function SmartSuggestionsWidget() {
                   </h2>
 
                   <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                    Rule-based recommendations to support HR review and decision-making.
+                    Suggestions based on recorded workforce information to support authorized HR review.
                   </p>
                 </div>
 
@@ -834,11 +834,11 @@ export default function SmartSuggestionsWidget() {
                   />
 
                   <p className="text-sm font-black text-slate-900 dark:text-white">
-                    No Recommendations Available
+                    No Current Suggestions
                   </p>
 
                   <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                    No current records require an HR recommendation.
+                    No records met the conditions for displaying a suggestion.
                   </p>
                 </div>
               ) : (

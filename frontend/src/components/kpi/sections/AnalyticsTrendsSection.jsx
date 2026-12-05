@@ -102,7 +102,7 @@ function DistributionCard({
       {safeData.length === 0 ? (
         <div className="mt-4 rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center dark:border-slate-700">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            No current data is available for this distribution.
+            No KPI records to display in this chart.
           </p>
         </div>
       ) : (

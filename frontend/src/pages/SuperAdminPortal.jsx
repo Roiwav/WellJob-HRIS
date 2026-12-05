@@ -2502,7 +2502,7 @@ export default function SuperAdminPortal() {
                     : userRoleFilter !==
                         "ALL"
                       ? "No role-filter results"
-                      : "No accounts found"
+                      : "No Accounts to Display"
                 }
                 description={
                   search.trim()
@@ -2510,7 +2510,7 @@ export default function SuperAdminPortal() {
                     : userRoleFilter !==
                         "ALL"
                       ? "Internal accounts exist, but none match the selected role."
-                      : "No internal user accounts are currently available."
+                      : "No internal user accounts are available to display."
                 }
                 secondaryActionLabel={
                   hasActiveFilters

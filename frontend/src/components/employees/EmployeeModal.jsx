@@ -3244,7 +3244,7 @@ export default function EmployeeModal({
                               )}
 
                               {noData.length > 0 && (
-                                <span>{noData.length} missing file or date</span>
+                                <span>Documents missing a file or date: {noData.length}</span>
                               )}
                             </div>
                           </div>
@@ -3253,7 +3253,7 @@ export default function EmployeeModal({
                     )}
 
                     {documents.length === 0 ? (
-                      <EmptyBox text="No compliance documents are recorded for this employee." />
+                      <EmptyBox text="No compliance documents have been added for this employee." />
                     ) : (
                       <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                         {documents.map((document) => {

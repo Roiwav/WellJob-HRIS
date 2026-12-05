@@ -1117,7 +1117,7 @@ export default function RecommendationReviewSection({
               </h2>
 
               <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                Review employee recommendations that are waiting for HR validation.
+                Awaiting HR Review
               </p>
             </div>
 
@@ -1166,7 +1166,7 @@ export default function RecommendationReviewSection({
 
             <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {pendingEmployees.length} recommendation(s)
+                {pendingEmployees.length} {pendingEmployees.length === 1 ? "recommendation" : "recommendations"}
               </span>
 
               <Button
@@ -1234,13 +1234,13 @@ export default function RecommendationReviewSection({
               }
               title={
                 hasSearch
-                  ? "No recommendations matched"
-                  : "No recommendations waiting for review"
+                  ? "No recommendations match your search."
+                  : "No recommendations awaiting HR review"
               }
               description={
                 hasSearch
-                  ? "No pending recommendations matched your search."
-                  : "There are no employee recommendations waiting for HR validation. Use Decision History to review completed HR decisions."
+                  ? "Try a different search term."
+                  : "Use Decision History to review completed HR decisions."
               }
               secondaryActionLabel={
                 hasSearch ? "Clear search" : ""
@@ -1277,7 +1277,7 @@ export default function RecommendationReviewSection({
                 aria-live="polite"
               >
                 Showing {pagination.startEntry}–{pagination.endEntry} of{" "}
-                {pagination.totalRecommendations} recommendations
+                {pagination.totalRecommendations} {pagination.totalRecommendations === 1 ? "recommendation" : "recommendations"}
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
