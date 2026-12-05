@@ -22,6 +22,10 @@ import DashboardDrilldownModal from "../components/dashboard/modals/DashboardDri
 import EditEmployeeModal from "../components/employees/EditEmployeeModal";
 import { buildExecutiveActionItems } from "../utils/dashboard/prescriptiveAnalytics";
 import { buildDashboardInsights } from "../utils/dashboard/dashboardInsights";
+import {
+  ALL_FORECAST_CATEGORIES,
+  filterForecastCategories,
+} from "../utils/dashboard/forecastCategoryFilter";
 import { buildDashboardCompanyActivityRows } from "../utils/dashboard/dashboardReport";
 import {
   DASHBOARD_REPORTING_YEARS,
@@ -1389,18 +1393,18 @@ function PredictiveInsightsPanel({
     selectedCategory,
     setSelectedCategory,
   ] = useState(
-    "All Categories"
+    ALL_FORECAST_CATEGORIES
   );
   const categories = [
-    "All Categories",
-    "I. ABSENCES AND TARDINESS",
-    "II. DISORDERLY CONDUCT AND MISBEHAVIOR",
-    "III. INSUBORDINATION / DISOBEDIENCE",
-    "IV. NEGLECT OF DUTY",
-    "V. BETRAYAL OF TRUST / DISHONESTY",
-    "VI. HEALTH, SAFETY, SECURITY, AND SANITATION",
-    "VII. SEXUAL HARASSMENT",
-    "VIII. HABITUAL VIOLATIONS",
+    { value: ALL_FORECAST_CATEGORIES, label: "All Categories" },
+    { value: "c1", label: "I. ABSENCES AND TARDINESS" },
+    { value: "c2", label: "II. DISORDERLY CONDUCT AND MISBEHAVIOR" },
+    { value: "c3", label: "III. INSUBORDINATION / DISOBEDIENCE" },
+    { value: "c4", label: "IV. NEGLECT OF DUTY" },
+    { value: "c5", label: "V. BETRAYAL OF TRUST / DISHONESTY" },
+    { value: "c6", label: "VI. HEALTH, SAFETY, SECURITY, AND SANITATION" },
+    { value: "c7", label: "VII. SEXUAL HARASSMENT" },
+    { value: "c8", label: "VIII. HABITUAL VIOLATIONS" },
   ];
   const basePredictions =
     useMemo(() => {
@@ -1419,12 +1423,9 @@ function PredictiveInsightsPanel({
     ]);
   const activePredictions =
     useMemo(() => {
-      return basePredictions.filter(
-        (prediction) =>
-          selectedCategory ===
-            "All Categories" ||
-          prediction.category ===
-            selectedCategory
+      return filterForecastCategories(
+        basePredictions,
+        selectedCategory
       );
     }, [
       basePredictions,
@@ -1469,12 +1470,12 @@ function PredictiveInsightsPanel({
             className="h-9 max-w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:max-w-[320px]"
           >
             {categories.map(
-              (category) => (
+              ({ value, label }) => (
                 <option
-                  key={category}
-                  value={category}
+                  key={value}
+                  value={value}
                 >
-                  {category}
+                  {label}
                 </option>
               )
             )}
