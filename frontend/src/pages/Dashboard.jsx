@@ -26,6 +26,8 @@ import {
   ALL_FORECAST_CATEGORIES,
   filterForecastCategories,
 } from "../utils/dashboard/forecastCategoryFilter";
+import { formatForecastCasesPer100 } from "../utils/dashboard/forecastPresentation";
+import { formatCount } from "../utils/kpi/kpiPresentationHelpers";
 import { buildDashboardCompanyActivityRows } from "../utils/dashboard/dashboardReport";
 import {
   DASHBOARD_REPORTING_YEARS,
@@ -1431,6 +1433,11 @@ function PredictiveInsightsPanel({
       basePredictions,
       selectedCategory,
     ]);
+  const projectionLabel = {
+    weekly: "30-Day Projection",
+    monthly: "Three-Month Projection",
+    yearly: "Annual Historical Case Count",
+  }[forecastRange];
   return (
     <section
       aria-labelledby="forecasting-panel-title"
@@ -1453,6 +1460,9 @@ function PredictiveInsightsPanel({
             </h2>
             <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
               Review recorded incident trends and rule-based projections to support workforce planning and HR decisions.
+            </p>
+            <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+              Based on recorded incidents and the current workforce count. An employee may have more than one incident record.
             </p>
           </div>
         </div>
@@ -1480,43 +1490,44 @@ function PredictiveInsightsPanel({
               )
             )}
           </select>
-          <div
-            className="flex shrink-0 rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
-            role="group"
-            aria-label="Forecast period"
-          >
-            {FORECAST_RANGES.map(
-              (range) => {
-                const isActive =
-                  forecastRange ===
-                  range;
-                return (
-                  <button
-                    key={range}
-                    type="button"
-                    aria-pressed={
-                      isActive
-                    }
-                    onClick={() =>
-                      setForecastRange(
-                        range
-                      )
-                    }
-                    className={[
-                      "min-h-8 rounded-lg px-3 py-1.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-                      isActive
-                        ? "bg-white text-indigo-700 shadow-sm dark:bg-indigo-600 dark:text-white"
-                        : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white",
-                    ].join(" ")}
-                  >
-                    {range
-                      .charAt(0)
-                      .toUpperCase() +
-                      range.slice(1)}
-                  </button>
-                );
-              }
-            )}
+          <div role="group" aria-labelledby="forecast-review-period-label">
+            <p id="forecast-review-period-label" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Incident Review Period
+            </p>
+            <div className="flex shrink-0 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+              {FORECAST_RANGES.map(
+                (range) => {
+                  const isActive =
+                    forecastRange ===
+                    range;
+                  return (
+                    <button
+                      key={range}
+                      type="button"
+                      aria-pressed={
+                        isActive
+                      }
+                      onClick={() =>
+                        setForecastRange(
+                          range
+                        )
+                      }
+                      className={[
+                        "min-h-8 rounded-lg px-3 py-1.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                        isActive
+                          ? "bg-white text-indigo-700 shadow-sm dark:bg-indigo-600 dark:text-white"
+                          : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white",
+                      ].join(" ")}
+                    >
+                      {range
+                        .charAt(0)
+                        .toUpperCase() +
+                        range.slice(1)}
+                    </button>
+                  );
+                }
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -1574,18 +1585,14 @@ function PredictiveInsightsPanel({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-300">
-                        {prediction?.percentage ||
-                          "0%"}
+                        {formatForecastCasesPer100(prediction?.percentage, predictions?.totalEmployees)}
                       </p>
                       <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                        Share of Cases
+                        Cases per 100 Current Employees
                       </p>
                     </div>
                     <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
-                      {caseCount}{" "}
-                      {caseCount === 1
-                        ? "case"
-                        : "cases"}
+                      {formatCount(caseCount, "recorded case")}
                     </span>
                   </div>
                   <p className="mt-3 text-[10px] font-bold uppercase tracking-wide text-indigo-500">
@@ -1599,7 +1606,7 @@ function PredictiveInsightsPanel({
                   <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
                     {isForecast && (
                       <span className="font-bold text-indigo-600 dark:text-indigo-300">
-                        Forecast:{" "}
+                        {projectionLabel}:{" "}
                       </span>
                     )}
                     {actionText ||

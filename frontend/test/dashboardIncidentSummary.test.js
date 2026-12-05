@@ -11,6 +11,9 @@ import {
   filterForecastCategories,
 } from "../src/utils/dashboard/forecastCategoryFilter.js";
 import { NORMALIZED_VIOLATION_RULES } from "../src/data/violationRules.js";
+import { formatForecastCasesPer100 } from "../src/utils/dashboard/forecastPresentation.js";
+import { formatCount } from "../src/utils/kpi/kpiPresentationHelpers.js";
+import { buildExecutiveActionItems } from "../src/utils/dashboard/prescriptiveAnalytics.js";
 
 test("selected-period incident severity totals reconcile", () => {
   const summary = buildDashboardIncidentSummary([
@@ -70,11 +73,11 @@ test("Other / Unspecified is omitted when every incident has a supported severit
   ]);
 });
 
-function forecastFixture(cases) {
+function forecastFixture(cases, totalEmployees = 100) {
   const now = new Date();
   const reportedAt = now.toISOString();
   return buildDashboardInsights({
-    employees: Array.from({ length: 100 }, () => ({ status: "Deployed" })),
+    employees: Array.from({ length: totalEmployees }, () => ({ status: "Deployed" })),
     incidents: cases.flatMap(([violation, count]) =>
       Array.from({ length: count }, () => ({ violation, reportedAt }))
     ),
@@ -120,11 +123,11 @@ for (const range of ["weekly", "monthly", "yearly"]) {
 }
 
 const forecastGuardCases = [
-  ["weekly", 2, "Expected to hit ~5 cases (5.00%)",
+  ["weekly", 2, "Approximately 5 cases may be recorded over 30 days if the current rate continues. That is 5.00 projected cases per 100 current employees.",
     "Refer the case to authorized HR personnel for immediate review and assessment of appropriate action."],
-  ["monthly", 5, "On track to reach ~3 cases (3.00%)",
+  ["monthly", 5, "Approximately 3 cases may be recorded over three months if the current rate continues. That is 3.00 projected cases per 100 current employees.",
     "Consider reviewing workplace reporting and response procedures."],
-  ["yearly", 15, "Expected to sustain ~1 cases (1.00%)",
+  ["yearly", 15, "1 case was recorded during the annual review period. That is 1.00 recorded cases per 100 current employees.",
     "Review employee awareness and reporting guidance."],
 ];
 
@@ -143,10 +146,51 @@ for (const [range, threshold, projection, advisory] of forecastGuardCases) {
     const [referral] = filterForecastCategories(generated, "c7");
     assert.equal(referral.count, 1);
     assert.equal(referral.percentage, "1.00%");
-    assert.ok(referral.action.startsWith(`Forecast: ${projection}`));
-    assert.ok(referral.action.endsWith(advisory));
+    assert.equal(referral.action, `Forecast: ${projection} ${advisory}`);
   });
 }
+
+test("forecast display preserves rate precision and formats recorded case counts", () => {
+  assert.equal(formatForecastCasesPer100("12.50%", 100), "12.50");
+  assert.equal(formatForecastCasesPer100("0.00%", 100), "0.00");
+  assert.equal(formatForecastCasesPer100(undefined, 100), "0");
+  assert.equal(formatCount(1, "recorded case"), "1 recorded case");
+  assert.equal(formatCount(5, "recorded case"), "5 recorded cases");
+  assert.equal(formatCount(0, "recorded case"), "0 recorded cases");
+  const { yearly } = forecastFixture([["harassment", 5]]);
+  assert.match(yearly[0].action, /^Forecast: 5 cases were recorded during the annual review period\./);
+});
+
+test("zero workforce hides case rates without changing generated counts or calculations", () => {
+  const generated = forecastFixture([["harassment", 1]], 0);
+  assert.equal(generated.totalEmployees, 0);
+  for (const [range, countText] of [
+    ["weekly", "Approximately 5 cases"],
+    ["monthly", "Approximately 3 cases"],
+    ["yearly", "1 case was recorded"],
+  ]) {
+    const [card] = generated[range];
+    assert.equal(card.count, 1);
+    assert.equal(card.percentage, "100.00%");
+    assert.equal(formatForecastCasesPer100(card.percentage, generated.totalEmployees), "Not available");
+    assert.ok(card.action.startsWith(`Forecast: ${countText}`));
+    assert.doesNotMatch(card.action, /per 100|%/);
+  }
+});
+
+test("executive action items describe case rates without changing their trigger or priority", () => {
+  const incidents = ["Critical", "Minor"].map((severity) => ({ severity, status: "Open", employeeId: "synthetic-1" }));
+  const actions = buildExecutiveActionItems({ incidents, kpis: { total: 20 }, utilizationRate: 80 });
+  assert.deepEqual(actions.map(({ id, priority }) => [id, priority]), [
+    ["critical-incident-review", "High"], ["active-incident-surge", "High"],
+  ]);
+  assert.equal(actions[0].title, "Active Critical Cases for HR Review");
+  assert.equal(actions[0].basis, "1 active critical case recorded. 5 active critical cases per 100 current employees.");
+  assert.equal(actions[1].basis, "10 active cases per 100 current employees.");
+  const zeroWorkforce = buildExecutiveActionItems({ incidents });
+  assert.deepEqual(zeroWorkforce.map(({ id }) => id), ["critical-incident-review"]);
+  assert.match(zeroWorkforce[0].basis, /Not available\.$/);
+});
 
 test("forecast panel uses stable option values and keeps the existing empty state", () => {
   const source = readFileSync(new URL("../src/pages/Dashboard.jsx", import.meta.url), "utf8");
@@ -162,4 +206,12 @@ test("forecast panel uses stable option values and keeps the existing empty stat
   assert.match(panel, /<option\s+key=\{value\}\s+value=\{value\}\s*>\s*\{label\}/);
   assert.match(panel, /filterForecastCategories\(\s*basePredictions,\s*selectedCategory\s*\)/);
   assert.match(panel, /activePredictions\.length\s*===\s*0\s*\?\s*\([\s\S]*?No Current Forecast Alerts[\s\S]*?No alerts to display for the selected category and period\./);
+  assert.match(panel, /aria-labelledby="forecast-review-period-label"[\s\S]*?Incident Review Period/);
+  assert.match(panel, /formatForecastCasesPer100\(prediction\?\.percentage, predictions\?\.totalEmployees\)/);
+  assert.match(panel, /Cases per 100 Current Employees/);
+  assert.match(panel, /formatCount\(caseCount, "recorded case"\)/);
+  assert.match(panel, /rawAction\.includes\(\s*"Forecast:"\s*\)/);
+  assert.match(panel, /rawAction\.replace\(\s*"Forecast: ",\s*""\s*\)/);
+  assert.match(panel, /weekly: "30-Day Projection",\s*monthly: "Three-Month Projection",\s*yearly: "Annual Historical Case Count"/);
+  assert.match(panel, /isForecast && \([\s\S]*?\{projectionLabel\}:[\s\S]*?\{actionText \|\|/);
 });

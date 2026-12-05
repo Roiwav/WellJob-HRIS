@@ -189,11 +189,11 @@ export function buildExecutiveActionItems({
       priority: "High",
       mode: "corrective",
       title:
-        "Critical active cases detected",
+        "Active Critical Cases for HR Review",
       recommendation:
         "Prioritize authorized management review for active critical cases and monitor the documented corrective-action process until closure.",
       basis:
-        `${criticalIncidents.length} active critical case(s) detected, representing ${criticalIncidentRate}% of the current workforce.`,
+        `${criticalIncidents.length} active critical ${criticalIncidents.length === 1 ? "case" : "cases"} recorded. ${totalEmployees > 0 ? `${criticalIncidentRate} active critical cases per 100 current employees.` : "Cases per 100 current employees: Not available."}`,
     });
   }
 
@@ -208,7 +208,7 @@ export function buildExecutiveActionItems({
       recommendation:
         "Coordinate an HR management review, reinforce case monitoring, and determine appropriate preventive measures under current company policy.",
       basis:
-        `${activeIncidentRate}% of the current workforce has an open, investigating, or for-review case.`,
+        `${activeIncidentRate} active cases per 100 current employees.`,
     });
   } else if (
     activeIncidents.length >= 5
@@ -223,7 +223,7 @@ export function buildExecutiveActionItems({
       recommendation:
         "Assign authorized HR personnel to review pending cases regularly and ensure that case status, resolution notes, and supporting proof remain updated until closure.",
       basis:
-        `${activeIncidents.length} active incident case(s) currently require monitoring.`,
+        `${activeIncidents.length} active incident cases currently require monitoring.`,
     });
   }
 

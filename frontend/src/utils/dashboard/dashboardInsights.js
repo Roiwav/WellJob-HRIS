@@ -1169,7 +1169,7 @@ function generateCategoryForecast(
           100
         ).toFixed(2);
       projectionText =
-        `Forecast: Expected to hit ~${projectedCount} cases (${projectedPercentage}%) in the next 30 days if current weekly velocity continues.`;
+        `Forecast: Approximately ${projectedCount} cases may be recorded over 30 days if the current rate continues.${totalEmployees === 0 ? "" : ` That is ${projectedPercentage} projected cases per 100 current employees.`}`;
     } else if (
       range === "monthly"
     ) {
@@ -1182,7 +1182,7 @@ function generateCategoryForecast(
           100
         ).toFixed(2);
       projectionText =
-        `Forecast: On track to reach ~${projectedCount} cases (${projectedPercentage}%) by the end of the quarter.`;
+        `Forecast: Approximately ${projectedCount} cases may be recorded over three months if the current rate continues.${totalEmployees === 0 ? "" : ` That is ${projectedPercentage} projected cases per 100 current employees.`}`;
     } else {
       projectedCount = count;
       const projectedPercentage =
@@ -1192,7 +1192,7 @@ function generateCategoryForecast(
           100
         ).toFixed(2);
       projectionText =
-        `Forecast: Expected to sustain ~${projectedCount} cases (${projectedPercentage}%) annually if current systemic policies remain unchanged.`;
+        `Forecast: ${projectedCount} ${projectedCount === 1 ? "case was" : "cases were"} recorded during the annual review period.${totalEmployees === 0 ? "" : ` That is ${projectedPercentage} recorded cases per 100 current employees.`}`;
     }
     let action =
       weeklyAction;
